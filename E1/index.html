@@ -7,10 +7,10 @@
 
     <meta
         name="description"
-        content="CO5085 — Deep Learning and Its Applications in Computer Vision. Course overview, individual work and AI-use statement."
+        content="Bài thực hành E1 so sánh Softmax, MLP và CNN trên Fashion-MNIST."
     >
 
-    <title>CO5085 — Deep Learning & Computer Vision</title>
+    <title>E1 · Softmax, MLP và CNN — CO5085</title>
 
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -35,7 +35,7 @@
             </a>
             <nav class="primary-nav" aria-label="Điều hướng chính">
                 <a href="../#home">Trang chủ</a>
-                <a href="../#assignments" aria-current="page">Bài tập</a>
+                <a href="../#exercises" aria-current="page">Bài tập</a>
                 <a href="../#documents">Tài liệu</a>
                 <a href="../#about">Giới thiệu</a>
                 <a class="github-link" href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085" target="_blank" rel="noopener noreferrer" aria-label="Mở repository trên GitHub">
@@ -48,7 +48,7 @@
                 <summary aria-label="Mở menu điều hướng">☰</summary>
                 <nav class="mobile-nav-panel" aria-label="Điều hướng trên thiết bị di động">
                     <a href="../#home">Trang chủ</a>
-                    <a href="../#assignments" aria-current="page">Bài tập</a>
+                    <a href="../#exercises" aria-current="page">Bài tập</a>
                     <a href="../#documents">Tài liệu</a>
                     <a href="../#about">Giới thiệu</a>
                     <a href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -58,506 +58,72 @@
     </header>
 
 
-    <!-- Hero -->
     <main>
-
-        <section class="hero">
-
-            <div class="container hero-content">
-
-                <div class="hero-label">
-                    CO5085 · COMPUTER VISION
-                </div>
-
-                <h1>
-                    Deep Learning &
-                    <span>Computer Vision</span>
-                </h1>
-
-                <p class="hero-description">
-                    Học sâu và ứng dụng trong thị giác máy tính —
-                    Deep Learning and Its Applications in Computer Vision.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#overview" class="button primary">
-                        Course Overview
-                    </a>
-
-                    <a
-                        href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085"
-                        target="_blank"
-                        class="button secondary"
-                    >
-                        View Source
-                    </a>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- 01 · Overview -->
-        <section id="overview" class="section">
-
+        <section class="section subpage">
             <div class="container">
-
-                <div class="section-header">
-
-                    <span class="section-number">
-                        01
-                    </span>
-
+                <nav class="breadcrumbs" aria-label="Đường dẫn">
+                    <a href="../#home">Trang chủ</a><span aria-hidden="true">›</span>
+                    <a href="../#exercises">Bài tập thực hành</a><span aria-hidden="true">›</span>
+                    <span aria-current="page">E1</span>
+                </nav>
+                <div class="detail-heading">
                     <div>
-                        <h2>Overview</h2>
-
-                        <!-- <p>
-                            An introduction to the course
-                            <strong>Học sâu và ứng dụng trong thị giác máy tính</strong>
-                            — Deep Learning and Its Applications in Computer Vision.
-                        </p> -->
+                        <span class="hero-label">E1 · Bài thực hành</span>
+                        <h1 class="page-title">Softmax, MLP và CNN</h1>
+                        <p class="hero-description">So sánh ba bộ phân loại ảnh trên Fashion-MNIST, từ mô hình tuyến tính đến mạng tích chập.</p>
                     </div>
-
+                    <span class="status-badge">Đã có mã nguồn và kết quả</span>
                 </div>
-
-
-                <div class="overview-grid">
-
-                    <div class="info-card info-card-wide">
-                        <span class="card-label">Focus</span>
-
-                        <p class="focus-text">
-                            Deep learning for computer vision:
-                            representation learning, training/evaluation
-                            pipelines, transfer learning, and modern
-                            architectures.
-                        </p>
+                <div class="detail-content">
+                    <section class="detail-section">
+                        <h2>Dữ liệu và cấu hình</h2>
+                        <p>Fashion-MNIST gồm ảnh xám 28 × 28 thuộc 10 lớp; 54.000 ảnh train, 6.000 ảnh validation và 10.000 ảnh test. Ảnh được chuẩn hóa với mean và standard deviation bằng 0,5. Các thí nghiệm dùng seed 42, batch size 128 và cross-entropy.</p>
+                        <p>Cả ba mô hình dùng Adam với learning rate 0,001 và huấn luyện 10 epoch. Thời gian chỉ mô tả từng lần chạy; thông tin phần cứng và phiên bản phần mềm chưa được ghi đầy đủ.</p>
+                    </section>
+                <article class="report-block" id="report-e1">
+                    <span class="report-kicker">E1 · Phân loại ảnh</span>
+                    <h3>Softmax, MLP và CNN</h3>
+                    <p>Softmax làm phẳng ảnh và dùng một lớp Linear 784 → 10. MLP dùng hai lớp ẩn 128 và 64 nút với ReLU. CNN dùng hai khối convolution–ReLU–max pooling, sau đó làm phẳng feature map và phân loại. Các mô hình trả về logits và được huấn luyện bằng cross-entropy.</p>
+                    <div class="report-table-wrap" role="region" aria-label="Kết quả E1" tabindex="0">
+                        <table>
+                            <caption>Kết quả E1 · test dùng trọng số epoch cuối</caption>
+                            <thead><tr><th scope="col">Mô hình</th><th scope="col">Train loss cuối</th><th scope="col">Train acc. cuối</th><th scope="col">Val loss cuối</th><th scope="col">Val acc. cuối</th><th scope="col">Val acc. tốt nhất (epoch)</th><th scope="col">Test acc.</th><th scope="col">Tham số</th><th scope="col">Train (s)</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Softmax</th><td>0,3987</td><td>86,11%</td><td>0,4333</td><td>85,25%</td><td>85,25% (10)</td><td>84,19%</td><td>7.850</td><td>111,59</td></tr>
+                                <tr><th scope="row">MLP</th><td>0,2460</td><td>90,83%</td><td>0,3221</td><td>88,60%</td><td>88,67% (9)</td><td>87,92%</td><td>109.386</td><td>113,41</td></tr>
+                                <tr><th scope="row">CNN</th><td>0,1627</td><td>94,15%</td><td>0,2382</td><td>91,52%</td><td>91,93% (8)</td><td><strong>91,22%</strong></td><td>50.186</td><td>124,08</td></tr>
+                            </tbody>
+                        </table>
                     </div>
-
-
-                    <div class="info-card">
-                        <span class="card-label">Course</span>
-
-                        <h3>CO5085</h3>
-
-                        <p>
-                            Học sâu và ứng dụng trong thị giác máy tính
-                        </p>
-
-                        <p>
-                            Giảng viên: TS. Lê Thành Sách
-                        </p>
-                    </div>
-
+                    <p>CNN cao hơn MLP 3,30 và Softmax 7,03 điểm phần trăm trên test, đồng thời có ít tham số hơn MLP. Validation loss của CNN thấp nhất ở epoch 8 rồi tăng ở epoch 9; khoảng cách train–validation cuối quá trình gợi ý khả năng overfitting nhẹ, nhưng cần thêm lần chạy để khẳng định.</p>
+                    <p>Ma trận nhầm lẫn và các mẫu lỗi cho thấy các loại áo có hình dáng tương tự, như shirt, T-shirt/top, pullover và coat, vẫn dễ bị nhầm lẫn.</p>
+                    <details class="report-details">
+                        <summary>Xem đường cong, ma trận nhầm lẫn và mẫu lỗi E1</summary>
+                        <div class="report-figures">
+                            <figure><img src="../E1/results/figures/softmax_learning_curves.png" alt="Loss và accuracy train, validation của Softmax" loading="lazy"><figcaption>Đường cong học · Softmax</figcaption></figure>
+                            <figure><img src="../E1/results/figures/mlp_learning_curves.png" alt="Loss và accuracy train, validation của MLP" loading="lazy"><figcaption>Đường cong học · MLP</figcaption></figure>
+                            <figure><img src="../E1/results/figures/cnn_learning_curves.png" alt="Loss và accuracy train, validation của CNN" loading="lazy"><figcaption>Đường cong học · CNN</figcaption></figure>
+                            <figure><img src="../E1/results/figures/softmax_confusion_matrix.png" alt="Ma trận nhầm lẫn Softmax trên tập test" loading="lazy"><figcaption>Confusion matrix · Softmax</figcaption></figure>
+                            <figure><img src="../E1/results/figures/mlp_confusion_matrix.png" alt="Ma trận nhầm lẫn MLP trên tập test" loading="lazy"><figcaption>Confusion matrix · MLP</figcaption></figure>
+                            <figure><img src="../E1/results/figures/cnn_confusion_matrix.png" alt="Ma trận nhầm lẫn CNN trên tập test" loading="lazy"><figcaption>Confusion matrix · CNN</figcaption></figure>
+                            <figure><img src="../E1/results/figures/cnn_misclassified.png" alt="Ví dụ ảnh test bị CNN phân loại sai với nhãn thật và nhãn dự đoán" loading="lazy"><figcaption>Mẫu CNN dự đoán sai · T: nhãn thật, P: dự đoán</figcaption></figure>
+                        </div>
+                        <p>Phân tích và hình mẫu lỗi của cả ba mô hình có trong <a href="../E1/results/analysis.md">phân tích E1</a>.</p>
+                    </details>
+                </article>
+                    <section class="detail-section">
+                        <h2>Tài liệu và mã nguồn</h2>
+                        <div class="resource-grid">
+                            <a class="resource-card" href="README.md"><strong>README E1</strong><span>Hướng dẫn môi trường, lệnh chạy và kết quả.</span></a>
+                            <a class="resource-card" href="notebooks/E1_experiment.ipynb"><strong>Notebook E1</strong><span>Notebook thực nghiệm trên Colab.</span></a>
+                            <a class="resource-card" href="results/metrics/model_comparison.csv"><strong>Bảng metrics</strong><span>Kết quả của ba mô hình.</span></a>
+                            <a class="resource-card" href="src/models.py"><strong>Mã nguồn mô hình</strong><span>Softmax, MLP và CNN.</span></a>
+                            <a class="resource-card" href="../reports/exercises.pdf" target="_blank" rel="noopener noreferrer"><strong>Báo cáo chung E1–E3 (PDF)</strong><span>Phương pháp, kết quả và phân tích đầy đủ.</span></a>
+                        </div>
+                    </section>
                 </div>
-
             </div>
-
         </section>
-
-
-        <!-- 02 · Individual author -->
-        <section id="author" class="section section-dark">
-
-            <div class="container">
-
-                <div class="section-header">
-                    <span class="section-number">02</span>
-                    <div>
-                        <h2>Author</h2>
-                        <p>Individual coursework and experiments.</p>
-                    </div>
-                </div>
-
-                <div class="overview-grid">
-                    <div class="info-card">
-                        <h3>Trần Thái Học</h3>
-                        <p>2570426</p>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- 03 · AI-use Statement -->
-        <section id="ai-use" class="section">
-
-            <div class="container">
-
-                <div class="section-header">
-
-                    <span class="section-number">
-                        03
-                    </span>
-
-                    <div>
-                        <h2>AI-use Statement</h2>
-
-                        <p>
-                            How AI tools were used throughout this project.
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="statement">
-
-                    <p>
-                        Tôi có sử dụng các công cụ trí tuệ nhân tạo tạo sinh
-                        và mô hình ngôn ngữ lớn (AI/LLM), bao gồm ChatGPT/Codex
-                        và Claude (Anthropic), như công cụ hỗ trợ trong quá
-                        trình học tập và thực hiện các bài tập, đồ án của môn
-                        học. AI được sử dụng cho các công việc sau:
-                    </p>
-
-                    <ul>
-                        <li>
-                            Hỗ trợ dịch các paper, bài viết và tài liệu kỹ
-                            thuật từ tiếng Anh sang tiếng Việt.
-                        </li>
-                        <li>
-                            Hỗ trợ tóm tắt, diễn giải và tổ chức lại nội dung,
-                            kèm trích dẫn nguyên văn và vị trí trang, nhằm giúp
-                            tài liệu dễ hiểu hơn.
-                        </li>
-                        <li>
-                            Hỗ trợ giải thích các khái niệm kỹ thuật, thuật ngữ
-                            và mối liên hệ giữa các phương pháp, kiến trúc mô
-                            hình được nghiên cứu.
-                        </li>
-                        <li>
-                            Hỗ trợ tổng hợp, so sánh và soạn bản nháp phân tích
-                            phê phán về phương pháp, giả định, kết quả thực
-                            nghiệm và hạn chế của các nguồn được nghiên cứu.
-                        </li>
-                        <li>
-                            Hỗ trợ tìm kiếm, kiểm tra và cập nhật thông tin từ
-                            tài liệu chính thức và các nguồn web; xác định
-                            section, số trang, bảng biểu và đoạn trích liên
-                            quan.
-                        </li>
-                        <li>
-                            Hỗ trợ xây dựng dàn ý, trả lời các câu hỏi nghiên
-                            cứu, biên tập ngôn ngữ, định dạng báo cáo dưới dạng
-                            Markdown và vẽ sơ đồ minh họa.
-                        </li>
-                        <li>
-                            Hỗ trợ phần cài đặt và thực nghiệm: viết và chỉnh
-                            sửa mã nguồn minh họa, đọc log để chẩn đoán lỗi và
-                            giải thích các lỗi phát sinh khi chạy thử. Tôi
-                            trực tiếp chạy, kiểm chứng và ghi lại kết quả trên
-                            máy của mình.
-                        </li>
-                        <li>
-                            Đóng vai người phản biện nội bộ để rà soát tính
-                            nhất quán của lập luận và các câu tóm tắt do tôi
-                            viết.
-                        </li>
-                        <li>
-                            Hỗ trợ thảo luận, hỏi–đáp và phát triển cách trình
-                            bày nội dung trong suốt quá trình học tập và thực hiện bài tập cá nhân.
-                        </li>
-                    </ul>
-
-                    <p>
-                        AI được sử dụng với vai trò hỗ trợ, không được xem là
-                        tác giả, nguồn học thuật hoặc bên chịu trách nhiệm về
-                        nội dung. AI không tạo ra bất kỳ số liệu thực nghiệm
-                        nào và không thay thế việc tôi đọc toàn văn các nguồn
-                        gốc. Tôi chịu trách nhiệm cuối
-                        cùng đối với toàn bộ sản phẩm, bao gồm:
-                    </p>
-
-                    <ul>
-                        <li>
-                            đọc và đối chiếu nội dung với các paper và nguồn
-                            gốc;
-                        </li>
-                        <li>
-                            kiểm tra tính chính xác của bản dịch, số liệu,
-                            trích dẫn và vị trí tham chiếu;
-                        </li>
-                        <li>
-                            phân biệt rõ nội dung của tác giả với phần diễn
-                            giải hoặc suy luận tổng hợp do AI hỗ trợ tạo ra;
-                        </li>
-                        <li>
-                            đánh giá lại các kết luận, tự chọn lập trường khi
-                            AI đưa ra nhiều cách trả lời cho cùng một câu hỏi,
-                            và sửa những thông tin thiếu chính xác hoặc không
-                            còn cập nhật;
-                        </li>
-                        <li>
-                            tuân thủ các yêu cầu về trích dẫn, bản quyền, bảo
-                            mật và liêm chính học thuật;
-                        </li>
-                        <li>
-                            chịu trách nhiệm về các lập luận, lựa chọn nội dung
-                            và sản phẩm cuối cùng của tôi.
-                        </li>
-                    </ul>
-
-                    <p>
-                        Mọi nội dung do AI đề xuất đều đã hoặc cần được tôi
-                        người xem xét trước khi đưa vào báo cáo và sản phẩm
-                        nộp. Tôi không coi đầu ra của AI là bằng chứng độc lập
-                        và chỉ sử dụng các paper, tài liệu kỹ thuật và nguồn
-                        chính thức làm căn cứ trích dẫn. Tôi sẵn sàng cung cấp
-                        lịch sử trao đổi với AI nếu giảng viên yêu cầu.
-                    </p>
-
-                    <!-- <p class="statement-note">
-                        Full text:
-                        <a href="AI_USAGE.md" target="_blank">AI_USAGE.md</a>
-                    </p> -->
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- 04 · Exercises -->
-        <section id="exercises" class="section section-dark">
-
-            <div class="container">
-
-                <div class="section-header">
-
-                    <span class="section-number">
-                        04
-                    </span>
-
-                    <div>
-                        <h2>Exercises</h2>
-
-                        <!-- <p>
-                            Hands-on exercises on small image sets, covering
-                            classification, attention, sequence models and
-                            generative models.
-                        </p> -->
-                    </div>
-
-                </div>
-
-
-                <div class="work-grid">
-
-                    <a href="../E1/" class="work-card">
-
-                        <span class="work-code">E1</span>
-
-                        <h3>Image Classification</h3>
-
-                        <p>
-                            Small image set (MNIST / Fashion-MNIST / CIFAR-10).
-                            Image classification with (i) softmax classifier
-                            on a flatten vector; (ii) MLP on a flatten vector;
-                            (iii) CNN. Compare accuracy, capacity, and error
-                            cases.
-                        </p>
-
-                        <div class="tags">
-                            <span>Softmax</span>
-                            <span>MLP</span>
-                            <span>CNN</span>
-                        </div>
-
-                    </a>
-
-
-                    <a href="../E2/" class="work-card">
-
-                        <span class="work-code">E2</span>
-
-                        <h3>Multi-Head Self-Attention</h3>
-
-                        <p>
-                            Implement Multi-Head Self-Attention (MSA) fully
-                            from scratch and with PyTorch modules. Explore
-                            several tokenizations (patch, pixel/row, CNN stem,
-                            CLS + patches, …) and classify on the same small
-                            image set.
-                        </p>
-
-                        <div class="tags">
-                            <span>MSA</span>
-                            <span>Tokenization</span>
-                            <span>ViT</span>
-                        </div>
-
-                    </a>
-
-
-                    <a href="../E3/" class="work-card">
-
-                        <span class="work-code">E3</span>
-
-                        <h3>Sequence Models</h3>
-
-                        <p>
-                            Sequence models with LSTM and GRU (e.g. MNIST as a
-                            pixel/row sequence). Compare with a feed-forward /
-                            CNN baseline.
-                        </p>
-
-                        <div class="tags">
-                            <span>LSTM</span>
-                            <span>GRU</span>
-                            <span>RNN</span>
-                        </div>
-
-                    </a>
-
-
-                    <a href="../E4/" class="work-card">
-
-                        <span class="work-code">E4</span>
-
-                        <h3>Generative Models</h3>
-
-                        <p>
-                            Generative models on a small image set
-                            (MNIST-like): VAE, GAN, and Diffusion. Visualize
-                            samples and latent space; compare quality vs.
-                            compute.
-                        </p>
-
-                        <div class="tags">
-                            <span>VAE</span>
-                            <span>GAN</span>
-                            <span>Diffusion</span>
-                        </div>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- 05 · Assignments -->
-        <section id="assignments" class="section">
-
-            <div class="container">
-
-                <div class="section-header">
-
-                    <span class="section-number">
-                        05
-                    </span>
-
-                    <div>
-                        <h2>Assignments</h2>
-
-                        <!-- <p>
-                            Larger, self-chosen projects with a defined
-                            protocol, a working pipeline and a written
-                            analysis.
-                        </p> -->
-                    </div>
-
-                </div>
-
-
-                <div class="assignment-list">
-
-                    <article class="assignment-card">
-
-                        <div class="assignment-head">
-                            <div class="work-code">A1</div>
-
-                            <div>
-                                <h3>CNN vs. Transformer</h3>
-
-                                <p>
-                                    Self-chosen large image dataset. Compare
-                                    CNN vs Transformer under several training
-                                    regimes: from-scratch vs pretrained; freeze
-                                    the backbone, freeze partially, or full
-                                    finetune.
-                                </p>
-                            </div>
-                        </div>
-
-                        <ol class="milestones">
-                            <li>
-                                <a href="../A1-1/">
-                                    <span>A1.1</span>
-                                    Dataset + protocol
-                                </a>
-                            </li>
-                            <li>
-                                <a href="../A1-2/">
-                                    <span>A1.2</span>
-                                    Final comparison
-                                </a>
-                            </li>
-                        </ol>
-
-                        <div class="tags">
-                            <span>Transfer Learning</span>
-                            <span>Fine-tuning</span>
-                            <span>CNN</span>
-                            <span>Transformer</span>
-                        </div>
-
-                    </article>
-
-
-                    <article class="assignment-card">
-
-                        <div class="assignment-head">
-                            <div class="work-code">A2</div>
-
-                            <div>
-                                <h3>Self-chosen Topic</h3>
-
-                                <p>
-                                    Self-chosen topic (detection, segmentation,
-                                    …). Build a working pipeline and analyze
-                                    one related paper (method, experiments,
-                                    limitations).
-                                </p>
-                            </div>
-                        </div>
-
-                        <ol class="milestones">
-                            <li>
-                                <a href="../A2-1/">
-                                    <span>A2.1</span>
-                                    Topic + paper + data
-                                </a>
-                            </li>
-                            <li>
-                                <a href="../A2-2/">
-                                    <span>A2.2</span>
-                                    Implementation + paper write-up
-                                </a>
-                            </li>
-                        </ol>
-
-                        <div class="tags">
-                            <span>Detection</span>
-                            <span>Segmentation</span>
-                            <span>Paper Analysis</span>
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
     </main>
 
 

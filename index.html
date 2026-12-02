@@ -29,7 +29,8 @@
 
             <nav class="primary-nav" aria-label="Điều hướng chính">
                 <a href="#home" aria-current="page">Trang chủ</a>
-                <a href="#assignments">Bài tập</a>
+                <a href="#exercises">E1–E3</a>
+                <a href="#assignments">A1–A2</a>
                 <a href="#documents">Tài liệu</a>
                 <a href="#about">Giới thiệu</a>
                 <a class="github-link" href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085" target="_blank" rel="noopener noreferrer" aria-label="Mở repository CO5085 trên GitHub">
@@ -43,7 +44,8 @@
                 <summary aria-label="Mở menu điều hướng">☰</summary>
                 <nav class="mobile-nav-panel" aria-label="Điều hướng trên thiết bị di động">
                     <a href="#home" aria-current="page">Trang chủ</a>
-                    <a href="#assignments">Bài tập</a>
+                    <a href="#exercises">E1–E3</a>
+                    <a href="#assignments">A1–A2</a>
                     <a href="#documents">Tài liệu</a>
                     <a href="#about">Giới thiệu</a>
                     <a href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -85,13 +87,50 @@
             </div>
         </section>
 
+        <section class="section" id="exercises">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="hero-label">Thực hành</span>
+                        <h2>Bài tập E1–E3</h2>
+                        <p>Ba bài thực hành sử dụng Fashion-MNIST, từ phân loại ảnh đến attention và mô hình chuỗi.</p>
+                    </div>
+                </div>
+                <div class="work-grid exercise-overview">
+                    <article class="work-card">
+                        <span class="work-code">E1</span>
+                        <h3>Softmax, MLP và CNN</h3>
+                        <p>So sánh ba bộ phân loại ảnh theo accuracy, số tham số và các trường hợp dự đoán sai.</p>
+                        <div class="tags"><span>Classification</span><span>PyTorch</span></div>
+                        <div class="exercise-card-links"><a class="button primary" href="E1/">Xem chi tiết E1 →</a></div>
+                    </article>
+                    <article class="work-card">
+                        <span class="work-code">E2</span>
+                        <h3>Attention và tokenization</h3>
+                        <p>Đối chiếu Multi-Head Self-Attention tự viết với PyTorch và khảo sát các cách tạo token.</p>
+                        <div class="tags"><span>Transformer</span><span>MSA</span></div>
+                        <div class="exercise-card-links"><a class="button primary" href="E2/">Xem chi tiết E2 →</a></div>
+                    </article>
+                    <article class="work-card">
+                        <span class="work-code">E3</span>
+                        <h3>LSTM và GRU</h3>
+                        <p>Biểu diễn ảnh thành chuỗi hàng và so sánh các mô hình hồi tiếp với baseline E1.</p>
+                        <div class="tags"><span>LSTM</span><span>GRU</span></div>
+                        <div class="exercise-card-links"><a class="button primary" href="E3/">Xem chi tiết E3 →</a></div>
+                    </article>
+                </div>
+                <p class="report-note">Xem phương pháp và kết quả trong từng bài, hoặc <a href="reports/exercises.pdf" target="_blank" rel="noopener noreferrer">mở báo cáo PDF chung E1–E3</a>.</p>
+                <p class="other-exercise">Bài thực hành khác: <a href="E4/">E4 · Mô hình sinh →</a></p>
+            </div>
+        </section>
+
         <section class="section" id="assignments">
             <div class="container">
                 <div class="section-header">
                     <div>
-                        <span class="hero-label">Bài tập</span>
-                        <h2>Danh sách bài tập</h2>
-                        <p>Các bài tập được thực hiện trong quá trình học, từ xử lý ảnh cơ bản đến các mô hình hiện đại.</p>
+                        <span class="hero-label">Đồ án</span>
+                        <h2>Bài tập lớn A1–A2</h2>
+                        <p>Các bài tập lớn về phân loại ảnh và chủ đề tự chọn.</p>
                     </div>
                 </div>
 
@@ -126,112 +165,6 @@
                         <div class="exercise-card-links"><a class="button" href="A2-1/topic_paper_dataset.pdf" target="_blank" rel="noopener noreferrer">Mở PDF A2.1</a></div>
                         <div class="tags"><span>Detection</span><span>Segmentation</span><span>Paper analysis</span></div>
                     </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section section-dark" id="featured">
-            <div class="container">
-                <div class="section-header">
-                    <div>
-                        <span class="hero-label">A1.1 · Protocol dự kiến</span>
-                        <h2>Bài tập nổi bật</h2>
-                    </div>
-                </div>
-                <article class="featured-card">
-                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Saiki-ramen.jpg/960px-Saiki-ramen.jpg"
-                         alt="Tô Ramen minh họa cho chủ đề phân loại món ăn"
-                         loading="lazy">
-                    <div class="featured-copy">
-                        <span class="hero-label">A1 · Phân loại ảnh</span>
-                        <h3>A1 – Image Classification</h3>
-                        <p>
-                            Protocol dự kiến so sánh ResNet-50 và ViT-B/16 trên Food-101,
-                            gồm các chế độ from scratch, frozen backbone, partial fine-tuning
-                            và full fine-tuning.
-                            Chưa có kết quả thực nghiệm.
-                        </p>
-                        <a class="button primary" href="A1-1/">Xem chi tiết A1.1 <span aria-hidden="true">→</span></a>
-                        <p class="image-credit">
-                            Ảnh minh họa, không phải ảnh mẫu Food-101. Mikadojin ·
-                            <a href="https://commons.wikimedia.org/wiki/File:Saiki-ramen.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> ·
-                            <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
-                        </p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="section" id="exercises">
-            <div class="container">
-                <div class="section-header">
-                    <div>
-                        <span class="hero-label">Thực hành</span>
-                        <h2>Bài tập thực hành</h2>
-                        <p>Các bài thực hành hiện có trong repository về phân loại, attention, mô hình chuỗi và mô hình sinh.</p>
-                    </div>
-                </div>
-                <div class="exercise-feature-grid">
-                    <article class="work-card exercise-card">
-                        <div class="exercise-card-heading">
-                            <span class="work-code">E1</span>
-                            <span class="due-date">Hạn nộp · 02/11/2026 · 23:59 GMT+7</span>
-                        </div>
-                        <h3>Image Classification: Softmax, MLP, CNN</h3>
-                        <p>Xây dựng và so sánh ba bộ phân loại ảnh gồm Softmax classifier, MLP classifier và CNN trên cùng một tập ảnh nhỏ.</p>
-                        <ul class="exercise-details">
-                            <li><strong>Softmax classifier:</strong> làm phẳng ảnh thành vector, ánh xạ tuyến tính và áp dụng softmax.</li>
-                            <li><strong>MLP classifier:</strong> nhiều tầng fully connected kết hợp activation.</li>
-                            <li><strong>CNN classifier:</strong> convolution, pooling và classification head.</li>
-                            <li>Tự triển khai training loop bằng PyTorch.</li>
-                            <li>Đánh giá bằng accuracy, số tham số, đường cong loss–accuracy và phân tích các trường hợp dự đoán sai.</li>
-                        </ul>
-                        <div class="tags"><span>Image Classification</span><span>Fashion-MNIST</span><span>PyTorch</span></div>
-                        <div class="exercise-card-links">
-                            <a class="button primary" href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085/tree/main/E1" target="_blank" rel="noopener noreferrer">Xem mã nguồn E1</a>
-                            <a href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085/blob/main/E1/README.md" target="_blank" rel="noopener noreferrer">Đọc README / hướng dẫn chạy</a>
-                        </div>
-                    </article>
-
-                    <article class="work-card exercise-card">
-                        <div class="exercise-card-heading">
-                            <span class="work-code">E2</span>
-                            <span class="due-date">Hạn nộp · 02/11/2026 · 23:59 GMT+7</span>
-                        </div>
-                        <h3>Transformer: MSA và Tokenization</h3>
-                        <p>Hiện thực Multi-Head Self-Attention (MSA) từ đầu và bằng module PyTorch, sau đó so sánh các cách tokenization trên cùng tập ảnh đã sử dụng ở E1.</p>
-                        <ul class="exercise-details">
-                            <li>Tự triển khai MSA bằng các phép toán cơ bản và đối chiếu với <code>nn.MultiheadAttention</code>.</li>
-                            <li>Đưa MSA vào mô hình phân loại ảnh nhỏ với encoder nông và classification head; đây không phải mô hình Vision Transformer hoàn chỉnh.</li>
-                            <li>Thử các cách tokenization: patch-based, pixel/row-based và CNN-stem.</li>
-                            <li>So sánh accuracy, thời gian thực thi và nhận xét giữa các phiên bản.</li>
-                        </ul>
-                        <div class="tags"><span>Transformer &amp; Attention</span><span>MSA</span><span>Fashion-MNIST</span></div>
-                        <div class="exercise-card-links">
-                            <a class="button primary" href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085/tree/main/E2" target="_blank" rel="noopener noreferrer">Xem mã nguồn E2</a>
-                            <a href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085/blob/main/E2/README.md" target="_blank" rel="noopener noreferrer">Đọc README / hướng dẫn chạy</a>
-                        </div>
-                    </article>
-                </div>
-
-                <p class="report-note">
-                    Báo cáo PDF chung E1–E3 sẽ được cập nhật theo tiến độ bài tập.
-                    Hiện chưa có file PDF báo cáo trong repository.
-                </p>
-
-                <div class="work-grid additional-exercises" aria-label="Các bài thực hành khác">
-                    <a href="E3/" class="work-card">
-                        <span class="work-code">E3</span>
-                        <h3>Mô hình chuỗi</h3>
-                        <p>Khảo sát LSTM và GRU khi biểu diễn ảnh dưới dạng chuỗi, với mô hình MLP/CNN làm baseline.</p>
-                        <div class="tags"><span>LSTM</span><span>GRU</span><span>Thông tin bài tập</span></div>
-                    </a>
-                    <a href="E4/" class="work-card">
-                        <span class="work-code">E4</span>
-                        <h3>Mô hình sinh</h3>
-                        <p>Giới thiệu hướng thực hành với VAE, GAN và Diffusion trên tập ảnh nhỏ.</p>
-                        <div class="tags"><span>VAE</span><span>GAN</span><span>Thông tin bài tập</span></div>
-                    </a>
                 </div>
             </div>
         </section>
@@ -274,6 +207,7 @@
                     </div>
                 </div>
                 <div class="resource-grid">
+                    <a class="resource-card" href="reports/exercises.pdf" target="_blank" rel="noopener noreferrer"><strong>E1–E3 · Báo cáo chung (PDF)</strong><span>Phương pháp, kết quả và phân tích các bài thực hành.</span></a>
                     <a class="resource-card" href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085/blob/main/E1/README.md" target="_blank" rel="noopener noreferrer"><strong>E1 · README</strong><span>Hướng dẫn triển khai và kết quả thực nghiệm E1.</span></a>
                     <a class="resource-card" href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085/blob/main/E2/README.md" target="_blank" rel="noopener noreferrer"><strong>E2 · README</strong><span>Mô tả kiến trúc attention, thí nghiệm và kết quả E2.</span></a>
                     <a class="resource-card" href="A2-1/topic_paper_dataset.pdf" target="_blank" rel="noopener noreferrer"><strong>A2.1 · Xác nhận chủ đề (PDF)</strong><span>Chủ đề ALPR, paper CCPD và dataset VNLP.</span></a>

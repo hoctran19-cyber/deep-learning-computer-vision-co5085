@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
@@ -21,57 +21,90 @@
                 <span class="brand-copy"><span class="brand-title">Deep Learning for Computer Vision</span><span class="brand-subtitle">CO5085 | HK261</span></span>
             </a>
             <nav class="primary-nav" aria-label="Điều hướng chính">
-                <a href="../#home">Trang chủ</a><a href="../#assignments" aria-current="page">Bài tập</a><a href="../#documents">Tài liệu</a><a href="../#about">Giới thiệu</a>
+                <a href="../#home">Trang chủ</a><a href="../#exercises" aria-current="page">Bài tập</a><a href="../#documents">Tài liệu</a><a href="../#about">Giới thiệu</a>
                 <a class="github-link" href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085" target="_blank" rel="noopener noreferrer" aria-label="Mở repository trên GitHub">
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
                 </a>
             </nav>
-            <details class="mobile-nav"><summary aria-label="Mở menu điều hướng">☰</summary><nav class="mobile-nav-panel" aria-label="Điều hướng trên thiết bị di động"><a href="../#home">Trang chủ</a><a href="../#assignments" aria-current="page">Bài tập</a><a href="../#documents">Tài liệu</a><a href="../#about">Giới thiệu</a><a href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085" target="_blank" rel="noopener noreferrer">GitHub</a></nav></details>
+            <details class="mobile-nav"><summary aria-label="Mở menu điều hướng">☰</summary><nav class="mobile-nav-panel" aria-label="Điều hướng trên thiết bị di động"><a href="../#home">Trang chủ</a><a href="../#exercises" aria-current="page">Bài tập</a><a href="../#documents">Tài liệu</a><a href="../#about">Giới thiệu</a><a href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085" target="_blank" rel="noopener noreferrer">GitHub</a></nav></details>
         </div>
     </header>
 
 
     <main>
-
         <section class="section subpage">
-
             <div class="container">
-
-                <a href="../#exercises" class="back-link">
-                    ← Back to Exercises
-                </a>
-
-                <div class="section-header">
-
-                    <span class="section-number">
-                        E3
-                    </span>
-
+                <nav class="breadcrumbs" aria-label="Đường dẫn">
+                    <a href="../#home">Trang chủ</a><span aria-hidden="true">›</span>
+                    <a href="../#exercises">Bài tập thực hành</a><span aria-hidden="true">›</span>
+                    <span aria-current="page">E3</span>
+                </nav>
+                <div class="detail-heading">
                     <div>
-                        <span class="hero-label">Exercise 3</span>
-
-                        <h2>Sequence Models</h2>
-
-                        <p>
-                            Sequence models with LSTM and GRU (e.g. MNIST as a pixel/row sequence). Compare with a feed-forward / CNN baseline.
-                        </p>
+                        <span class="hero-label">E3 · Bài thực hành</span>
+                        <h1 class="page-title">LSTM và GRU</h1>
+                        <p class="hero-description">Biểu diễn ảnh thành chuỗi hàng, so sánh LSTM và GRU với baseline MLP/CNN từ E1.</p>
                     </div>
-
+                    <span class="status-badge">Đã có mã nguồn và kết quả</span>
                 </div>
+                <div class="detail-content">
+                    <section class="detail-section">
+                        <h2>Dữ liệu và cấu hình</h2>
+                        <p>Fashion-MNIST gồm ảnh xám 28 × 28 thuộc 10 lớp; 54.000 ảnh train, 6.000 ảnh validation và 10.000 ảnh test. Ảnh được chuẩn hóa với mean và standard deviation bằng 0,5. Các thí nghiệm dùng seed 42, batch size 128 và cross-entropy.</p>
+                        <p>Cả hai mô hình dùng Adam với learning rate 0,001, weight decay 0 và huấn luyện 10 epoch. Thông tin phần cứng chưa được ghi đầy đủ, nên không so sánh trực tiếp thời gian giữa các bài.</p>
+                    </section>
+                <article class="report-block" id="report-e3">
+                    <span class="report-kicker">E3 · Mô hình chuỗi</span>
+                    <h3>LSTM và GRU trên chuỗi hàng ảnh</h3>
+                    <p>Ảnh 28 × 28 được biểu diễn thành chuỗi 28 bước, mỗi bước gồm 28 pixel của một hàng. LSTM và GRU một chiều đều có 2 lớp, hidden size 128 và dropout 0,2 giữa các lớp; output ở bước cuối được đưa qua Linear 128 → 10. Checkpoint được chọn theo validation accuracy.</p>
+                    <div class="report-table-wrap" role="region" aria-label="Kết quả E3" tabindex="0">
+                        <table>
+                            <caption>Kết quả E3 · test dùng checkpoint validation tốt nhất</caption>
+                            <thead><tr><th scope="col">Mô hình</th><th scope="col">Train loss cuối</th><th scope="col">Train acc. cuối</th><th scope="col">Val loss cuối</th><th scope="col">Val acc. cuối</th><th scope="col">Val acc. tốt nhất (epoch)</th><th scope="col">Test loss</th><th scope="col">Test acc.</th><th scope="col">Tham số</th><th scope="col">Train (s)</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">LSTM</th><td>0,2501</td><td>90,72%</td><td>0,2908</td><td>89,55%</td><td>89,55% (9)</td><td>0,3059</td><td>89,13%</td><td>214.282</td><td>131,64</td></tr>
+                                <tr><th scope="row">GRU</th><td>0,2325</td><td>91,33%</td><td>0,2728</td><td>89,83%</td><td>90,30% (9)</td><td>0,2839</td><td><strong>90,09%</strong></td><td>161.034</td><td>127,71</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>GRU cao hơn LSTM 0,96 điểm phần trăm và ít hơn 53.248 tham số. Cả hai vượt baseline MLP E1 (87,92%) nhưng chưa vượt CNN E1 (91,22%). Thí nghiệm chỉ khảo sát cách biểu diễn theo hàng ảnh.</p>
+                    <details class="report-details">
+                        <summary>Xem đường cong học E3</summary>
+                        <div class="report-figures">
+                            <figure><img src="../E3/results/figures/output.png" alt="Loss và accuracy train, validation của LSTM và GRU qua 10 epoch" loading="lazy"><figcaption>Đường cong học · LSTM và GRU</figcaption></figure>
+                        </div>
+                    </details>
+                </article>
 
-
-                <div class="placeholder">
-                    <strong>Coming soon</strong>
-                    <p>
-                        Notebook, results and write-up for this
-                        exercise will be published here.
-                    </p>
+                <article class="report-block" id="report-comparison">
+                    <span class="report-kicker">Tổng kết</span>
+                    <h3>So sánh E1–E3</h3>
+                    <div class="report-table-wrap" role="region" aria-label="So sánh kết quả tốt nhất E1–E3" tabindex="0">
+                        <table>
+                            <caption>Cấu hình có test accuracy cao nhất trong mỗi bài</caption>
+                            <thead><tr><th scope="col">Bài</th><th scope="col">Cấu hình</th><th scope="col">Test acc.</th><th scope="col">Tham số</th><th scope="col">Train (s)</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">E1</th><td>CNN</td><td>91,22%</td><td>50.186</td><td>124,08</td></tr>
+                                <tr><th scope="row">E2</th><td>Custom MSA + Row</td><td>86,65%</td><td>71.498</td><td>65,37</td></tr>
+                                <tr><th scope="row">E3</th><td>GRU row-wise</td><td>90,09%</td><td>161.034</td><td>127,71</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>CNN đạt accuracy cao nhất trong các cấu hình đã khảo sát. Tuy nhiên, E2 khác E1 và E3 về optimizer và số epoch; điều kiện phần cứng cũng chưa được ghi đầy đủ. Các kết quả không phải là phép so sánh tốc độ hay kiến trúc được kiểm soát toàn diện.</p>
+                    <p>Mỗi cấu hình chỉ có một lần chạy; các hướng tiếp theo là chạy nhiều seed, ghi môi trường, thống nhất điều kiện đo và bổ sung phân tích lỗi E3. Xem phương pháp, hình và tài liệu tham khảo đầy đủ trong <a href="../reports/exercises.pdf" target="_blank" rel="noopener noreferrer">báo cáo PDF E1–E3</a>.</p>
+                </article>
+                    <section class="detail-section">
+                        <h2>Tài liệu và mã nguồn</h2>
+                        <div class="resource-grid">
+                            <a class="resource-card" href="src/models.py"><strong>Mã nguồn mô hình</strong><span>Triển khai LSTM và GRU.</span></a>
+                            <a class="resource-card" href="configs/config.yaml"><strong>Cấu hình E3</strong><span>Dataset và tham số huấn luyện.</span></a>
+                            <a class="resource-card" href="results/metrics/experiment_results.csv"><strong>Bảng metrics</strong><span>Kết quả thực nghiệm E3.</span></a>
+                            <a class="resource-card" href="../reports/exercises.pdf" target="_blank" rel="noopener noreferrer"><strong>Báo cáo chung E1–E3 (PDF)</strong><span>Phương pháp, kết quả và phân tích đầy đủ.</span></a>
+                        </div>
+                    </section>
                 </div>
-
             </div>
-
         </section>
-
     </main>
 
 
