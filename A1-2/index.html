@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>A1-2 · Final Comparison — CO5085</title>
+    <title>A1.2 · CNN và Transformer trên Food-101 — CO5085</title>
 
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -37,35 +37,67 @@
 
             <div class="container">
 
-                <a href="../#assignments" class="back-link">
-                    ← Back to Assignments
-                </a>
-
-                <div class="section-header">
-
-                    <span class="section-number">
-                        A1-2
-                    </span>
-
+                <nav class="breadcrumbs" aria-label="Đường dẫn">
+                    <a href="../#home">Trang chủ</a><span aria-hidden="true">›</span>
+                    <a href="../#assignments">Bài tập lớn</a><span aria-hidden="true">›</span>
+                    <span aria-current="page">A1.2</span>
+                </nav>
+                <div class="detail-heading">
                     <div>
-                        <span class="hero-label">Assignment 1.2</span>
-
-                        <h2>Final Comparison</h2>
-
-                        <p>
-                            Final comparison of CNN vs Transformer: from-scratch vs pretrained; freeze the backbone, freeze partially, or full finetune.
-                        </p>
+                        <span class="hero-label">A1.2 · So sánh cuối</span>
+                        <h1 class="page-title">CNN và Transformer trên Food-101</h1>
+                        <p class="hero-description">So sánh ResNet-50 và ViT-B/16 qua các chế độ huấn luyện và fine-tuning.</p>
                     </div>
-
+                    <span class="status-badge">Đã có kết quả và báo cáo</span>
                 </div>
-
-
-                <div class="placeholder">
-                    <strong>Coming soon</strong>
-                    <p>
-                        Notebook, results and write-up for this
-                        assignment will be published here.
-                    </p>
+                <div class="detail-content">
+                    <section class="detail-section">
+                        <h2>Dữ liệu và tiền xử lý</h2>
+                        <p>Food-101 gồm 101 lớp, mỗi lớp 1.000 ảnh (khoảng 0,99% tổng số). Manifest seed 42 chia dữ liệu thành 68.175 ảnh train, 7.575 validation và giữ nguyên 25.250 ảnh test chính thức; mỗi lớp có 675/75/250 ảnh tương ứng. Manifest đã được đối chiếu metadata, nhưng sự cân bằng nhãn không chứng minh tính đa dạng hoặc chất lượng ảnh.</p>
+                        <h3>Khảo sát ảnh theo mẫu</h3>
+                        <p>Với seed 42, khảo sát chọn ngẫu nhiên 10 ảnh cho mỗi lớp và split: 3.030 ảnh, gồm 1.010 ảnh mỗi split. Cả 3.030 ảnh giải mã thành công và có mode RGB. Chiều rộng từ 279–512 px, chiều cao từ 140–512 px; trung vị lần lượt là 512 và 512 px. Có 826 ảnh ngang (27,26%), 368 ảnh dọc (12,15%) và 1.836 ảnh vuông (60,59%).</p>
+                        <p>Thống kê gộp lấy số ảnh bằng nhau ở mỗi split nên không phản ánh tỷ trọng split của toàn dataset. Kích thước đo theo pixel gốc, chưa điều chỉnh EXIF. Kết quả không chứng minh toàn bộ 101.000 ảnh không lỗi; ảnh được đọc từ bản sao trên Colab, chưa đối chiếu nội dung với Drive. Kết quả chi tiết được lưu tại <code>MyDrive/ComputerVision/A1/eda_seed42_20261202</code>. Xem <a href="README.md">hướng dẫn khảo sát ảnh</a> và <a href="../A1-1/README.md">protocol A1.1</a> về license.</p>
+                        <p>Ảnh RGB được resize cạnh ngắn về 256, crop 224 × 224 và chuẩn hóa theo ImageNet. Train dùng random crop và lật ngang; validation/test dùng center crop. DataLoader dùng batch 32, shuffle train và không shuffle validation/test.</p>
+                    </section>
+                    <article class="report-block" id="results">
+                        <span class="report-kicker">Protocol và kết quả</span>
+                        <h2>So sánh bảy cấu hình</h2>
+                        <p>Hai kiến trúc pretrained được thử frozen backbone, partial và full fine-tuning; ViT-B/16 có thêm run from-scratch. Các mô hình dùng cùng manifest và được chọn theo validation macro-F1, phân xử hòa bằng validation accuracy. Chỉ checkpoint ResNet-50 full được chọn để đánh giá test.</p>
+                        <div class="report-table-wrap" role="region" aria-label="So sánh validation A1" tabindex="0">
+                            <table>
+                                <caption>Checkpoint tốt nhất theo validation · thời gian bao gồm validation và ghi artifacts</caption>
+                                <thead><tr><th scope="col">Cấu hình</th><th scope="col">Val accuracy</th><th scope="col">Val macro-F1</th><th scope="col">Tham số trainable</th><th scope="col">Thời gian</th><th scope="col">GPU</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">ResNet-50 frozen</th><td>62,69%</td><td>62,38%</td><td>0,207 M</td><td>55,4 phút</td><td>L4</td></tr>
+                                    <tr><th scope="row">ResNet-50 partial</th><td>80,50%</td><td>80,39%</td><td>15,172 M</td><td>98,3 phút</td><td>L4</td></tr>
+                                    <tr><th scope="row">ResNet-50 full</th><td>82,63%</td><td><strong>82,56%</strong></td><td>23,715 M</td><td>10,1 phút</td><td>A100</td></tr>
+                                    <tr><th scope="row">ViT-B/16 scratch</th><td>41,65%</td><td>41,71%</td><td>85,876 M</td><td>84,5 phút</td><td>A100</td></tr>
+                                    <tr><th scope="row">ViT-B/16 frozen</th><td>72,28%</td><td>72,13%</td><td>0,078 M</td><td>98,6 phút</td><td>A100</td></tr>
+                                    <tr><th scope="row">ViT-B/16 partial</th><td>75,78%</td><td>75,73%</td><td>7,166 M</td><td>33,2 phút</td><td>A100</td></tr>
+                                    <tr><th scope="row">ViT-B/16 full</th><td>75,58%</td><td>75,64%</td><td>85,876 M</td><td>30,2 phút</td><td>A100</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Trên test, ResNet-50 full đạt <strong>87,16% accuracy</strong> và 87,11% macro-F1 (22.009/25.250 ảnh đúng). Lớp steak có F1 thấp nhất; cặp nhầm lẫn có hướng phổ biến nhất là steak → filet_mignon (41 ảnh).</p>
+                        <p>Mỗi cấu hình chỉ chạy một lần, GPU không đồng nhất và chưa đo peak memory. Thời gian không phải benchmark công bằng giữa các chế độ; kết luận chỉ áp dụng cho thiết lập đã chạy. Chưa có ResNet-50 scratch, nhưng so sánh scratch/pretrained đã được thực hiện trên ViT.</p>
+                        <details class="report-details">
+                            <summary>Xem biểu đồ và phân tích lỗi</summary>
+                            <div class="report-figures">
+                                <figure><img src="report/figures/training/validation_macro_f1_comparison.png" alt="Macro-F1 validation theo cấu hình A1" loading="lazy"><figcaption>So sánh validation macro-F1</figcaption></figure>
+                                <figure><img src="report/figures/evaluation/confusion_matrix.png" alt="Ma trận nhầm lẫn của ResNet-50 full trên test" loading="lazy"><figcaption>Confusion matrix test</figcaption></figure>
+                                <figure><img src="report/figures/error_analysis/top10_confused_class_pairs.png" alt="Mười cặp lớp bị nhầm lẫn thường gặp nhất" loading="lazy"><figcaption>Các cặp nhầm lẫn có hướng</figcaption></figure>
+                            </div>
+                        </details>
+                    </article>
+                    <section class="detail-section">
+                        <h2>Tài liệu và mã nguồn</h2>
+                        <div class="resource-grid">
+                            <a class="resource-card" href="report/report.pdf" target="_blank" rel="noopener noreferrer"><strong>Báo cáo A1.2 (PDF)</strong><span>Protocol, số liệu, biểu đồ và thảo luận đầy đủ.</span></a>
+                            <a class="resource-card" href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085/tree/main/A1-2" target="_blank" rel="noopener noreferrer"><strong>Mã nguồn A1.2</strong><span>Notebook, mã huấn luyện, cấu hình và kết quả.</span></a>
+                            <a class="resource-card" href="README.md"><strong>README A1.2</strong><span>Hướng dẫn thực nghiệm và tái lập.</span></a>
+                            <a class="resource-card" href="../A1-1/"><strong>A1.1 · Dataset và protocol</strong><span>Thông tin dataset, license và kế hoạch ban đầu.</span></a>
+                        </div>
+                    </section>
                 </div>
 
             </div>

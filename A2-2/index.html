@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>A2-2 · Implementation + Paper Write-up — CO5085</title>
+    <title>A2.2 · Nhận dạng biển số trên CCPD — CO5085</title>
 
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -37,35 +37,69 @@
 
             <div class="container">
 
-                <a href="../#assignments" class="back-link">
-                    ← Back to Assignments
-                </a>
-
-                <div class="section-header">
-
-                    <span class="section-number">
-                        A2-2
-                    </span>
-
+                <nav class="breadcrumbs" aria-label="Đường dẫn">
+                    <a href="../#home">Trang chủ</a><span aria-hidden="true">›</span>
+                    <a href="../#assignments">Bài tập lớn</a><span aria-hidden="true">›</span>
+                    <span aria-current="page">A2.2</span>
+                </nav>
+                <div class="detail-heading">
                     <div>
-                        <span class="hero-label">Assignment 2.2</span>
-
-                        <h2>Implementation + Paper Write-up</h2>
-
-                        <p>
-                            Build a working pipeline and analyze the related paper (method, experiments, limitations).
-                        </p>
+                        <span class="hero-label">A2.2 · Pipeline và paper</span>
+                        <h1 class="page-title">Phát hiện và nhận dạng biển số trên CCPD</h1>
+                        <p class="hero-description">YOLOv5s phát hiện biển số; CRNN và các biến thể PDLPR-inspired nhận dạng chuỗi ký tự.</p>
                     </div>
-
+                    <span class="status-badge">Đã có kết quả và báo cáo</span>
                 </div>
-
-
-                <div class="placeholder">
-                    <strong>Coming soon</strong>
-                    <p>
-                        Notebook, results and write-up for this
-                        assignment will be published here.
-                    </p>
+                <div class="detail-content">
+                    <section class="detail-section">
+                        <h2>Bài toán, dữ liệu và pipeline</h2>
+                        <p>Pipeline ALPR xử lý ảnh tĩnh: detector tìm box biển số, sau đó recognizer dự đoán toàn bộ chuỗi ký tự. Artifact ghi nhận 18.000 ảnh train, 2.000 validation và 5.000 test từ các subset CCPD; test gồm Blur, Challenge, DB, FN, Rotate và Tilt.</p>
+                        <p>Detector dùng ảnh 640 px và augmentation HSV, dịch chuyển, scale, lật ngang và mosaic. Recognition dùng crop có margin 10%, resize 48 × 144; train có color jitter, affine và blur, validation/test không dùng augmentation ngẫu nhiên. DataLoader recognition dùng batch 128, seed 42 và shuffle train.</p>
+                        <p><strong>Giới hạn dữ liệu:</strong> 5.000 tên mẫu test trong manifest đã khớp với kết quả detector và recognition sau khi chuẩn hóa tên. Train/validation và nội dung ảnh chưa được đối chiếu đầy đủ với dữ liệu thực tế; xem <a href="../A2/results/RESULTS_AUDIT.md">kiểm toán kết quả</a>.</p>
+                    </section>
+                    <article class="report-block" id="results">
+                        <span class="report-kicker">Kết quả thực nghiệm</span>
+                        <h2>Detection và recognition</h2>
+                        <p>YOLOv5s đạt test mAP@0.5 là <strong>0,983</strong> và mAP@0.5:0.95 là 0,609 theo log YOLO. Phép đo riêng trên từng ảnh đạt detection accuracy 0,8802 ở IoU &gt; 0,7; không gộp hai protocol này.</p>
+                        <div class="report-table-wrap" role="region" aria-label="So sánh nhận dạng A2" tabindex="0">
+                            <table>
+                                <caption>Recognition trên 5.000 crop ground-truth · exact là đúng toàn bộ chuỗi</caption>
+                                <thead><tr><th scope="col">Mô hình</th><th scope="col">Epoch chạy / tốt nhất</th><th scope="col">Tham số</th><th scope="col">Exact match</th><th scope="col">Char accuracy</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">CRNN</th><td>30 / 30</td><td>8,48 M</td><td>55,54%</td><td>89,26%</td></tr>
+                                    <tr><th scope="row">PDLPR-inspired</th><td>40 / 34</td><td>26,67 M</td><td><strong>62,88%</strong></td><td>91,05%</td></tr>
+                                    <tr><th scope="row">PDLPR MemQ</th><td>40 / 39</td><td>26,66 M</td><td>62,54%</td><td>91,15%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>End-to-end với PDLPR-inspired đạt 65,08% trên toàn bộ 5.000 ảnh khi đồng thời yêu cầu IoU &gt; 0,6 và nhận dạng đúng toàn chuỗi. Đây là crop từ detector, khác với crop ground-truth trong bảng trên; hai giá trị không cùng protocol.</p>
+                        <p>Trên crop ground-truth, PDLPR-inspired có 1.856 chuỗi sai; trong đó 137 dự đoán khác độ dài nhãn. Trong 1.719 chuỗi sai cùng độ dài, các nhầm lẫn ký tự theo vị trí gồm 6 → 8 (64 lần) và 7 → 2 (47 lần). Đây là thống kê từ <a href="../A2/results/recognition/results/e2_pdlpr_test_preds.csv">CSV dự đoán</a>, không phải confusion matrix đầy đủ; ảnh crop lỗi chưa được lưu trong repository.</p>
+                        <p>CRNN dùng Adam/30 epoch, còn PDLPR dùng AdamW/40 epoch; mỗi cấu hình chỉ có một lần chạy. Không thể quy toàn bộ chênh lệch cho kiến trúc. Output end-to-end hiện thiếu ID mẫu duy nhất và hash/epoch recognizer, nên chưa thể kiểm toán độc lập từng mẫu và checkpoint.</p>
+                        <details class="report-details">
+                            <summary>Xem biểu đồ kết quả</summary>
+                            <div class="report-figures">
+                                <figure><img src="../A2/report/figures/pipeline_protocols.png" alt="Pipeline detection và recognition cùng hai protocol đánh giá" loading="lazy"><figcaption>Pipeline và protocol đánh giá</figcaption></figure>
+                                <figure><img src="../A2/report/figures/recognition_exact_by_model_subset.png" alt="Exact match recognition của các mô hình theo subset CCPD" loading="lazy"><figcaption>Recognition theo subset</figcaption></figure>
+                                <figure><img src="../A2/report/figures/end_to_end_exact_by_subset.png" alt="Exact match end-to-end theo subset CCPD" loading="lazy"><figcaption>End-to-end theo subset</figcaption></figure>
+                            </div>
+                        </details>
+                    </article>
+                    <section class="detail-section" id="paper">
+                        <h2>Phân tích paper</h2>
+                        <p>Tao et al. (2024), <em>A Real-Time License Plate Detection and Recognition Model in Unconstrained Scenarios</em>, Sensors 24(9), 2791. <a href="https://doi.org/10.3390/s24092791" target="_blank" rel="noopener noreferrer">DOI: 10.3390/s24092791</a>.</p>
+                        <p>Paper kết hợp YOLOv5 với PDLPR: IGFE trích đặc trưng, attention encoder và parallel decoder nhận dạng biển số. Paper đánh giá trên CCPD và AOLP, đồng thời khảo sát các thành phần kiến trúc. Nhóm dùng YOLOv5s và triển khai PDLPR-inspired với CTC, nhưng khác decoder, các lựa chọn kiến trúc và ngân sách huấn luyện; đây không phải tái hiện nguyên bản.</p>
+                        <p>Khác biệt dữ liệu, phần cứng và protocol ngăn so sánh trực tiếp accuracy/FPS với paper. Cả pipeline hiện tại và paper đều có hạn chế về dữ liệu/ký tự; chưa có bằng chứng về khả năng chuyển sang biển số quốc gia khác. Chi tiết phương pháp, thí nghiệm và hạn chế có trong PDF.</p>
+                    </section>
+                    <section class="detail-section">
+                        <h2>Tài liệu và mã nguồn</h2>
+                        <div class="resource-grid">
+                            <a class="resource-card" href="../A2/report/report.pdf" target="_blank" rel="noopener noreferrer"><strong>Báo cáo A2 (PDF)</strong><span>Pipeline, kết quả và phân tích paper đầy đủ.</span></a>
+                            <a class="resource-card" href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085/tree/main/A2/notebooks" target="_blank" rel="noopener noreferrer"><strong>Notebook thực nghiệm</strong><span>Detection, recognition và đánh giá end-to-end.</span></a>
+                            <a class="resource-card" href="https://github.com/hoctran19-cyber/deep-learning-computer-vision-co5085/tree/main/A2-2" target="_blank" rel="noopener noreferrer"><strong>Mã chuẩn bị dữ liệu</strong><span>Script và cấu hình đề xuất A2.2.</span></a>
+                            <a class="resource-card" href="../A2/results/RESULTS_AUDIT.md"><strong>Kiểm toán kết quả</strong><span>Manifest, checkpoint và các giới hạn cần xác minh.</span></a>
+                            <a class="resource-card" href="../A2-1/"><strong>A2.1 · Đề xuất ban đầu</strong><span>Chủ đề, paper và kế hoạch thực nghiệm.</span></a>
+                        </div>
+                    </section>
                 </div>
 
             </div>

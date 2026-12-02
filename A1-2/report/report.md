@@ -47,11 +47,38 @@ DataLoader dùng batch size 32, shuffle train, giữ thứ tự Validation/Test,
 * Có official train/test split, thuận tiện xây dựng protocol thực nghiệm.
 
 ### 2.3. Dataset Integrity and Split Verification
-* Kiểm tra cấu trúc thư mục, đủ 101 classes và 101.000 ảnh.
-* Đối chiếu manifest và số lượng mẫu trong từng split.
-* Kiểm tra khả năng đọc ảnh thông qua DataLoader.
 
-Các bước này xác minh cấu trúc và khả năng nạp dữ liệu; không phải một phân tích EDA đầy đủ.
+Manifest đã được đối chiếu với metadata: có 101 lớp, mỗi lớp 1.000 đường dẫn
+duy nhất (xấp xỉ 0,99% toàn bộ dữ liệu), không có lớp chiếm ưu thế theo số
+lượng. Trong mỗi lớp, tỷ lệ train/validation/test lần lượt là 67,5%/7,5%/25%.
+Điều này mô tả phân bố nhãn trong manifest, không xác nhận chất lượng hay sự
+cân bằng về nội dung hình ảnh.
+
+Notebook lưu kết quả kiểm tra cấu trúc 101 lớp/101.000 ảnh và sự tồn tại ảnh
+tại thời điểm chạy. Khảo sát bổ sung dùng `scripts/food101_eda.py`, seed 42,
+chọn ngẫu nhiên 10 ảnh từ mỗi nhóm lớp và split: tổng cộng 3.030 ảnh, gồm
+1.010 ảnh cho mỗi split. Cả 3.030 ảnh được giải mã thành công, không có lỗi;
+tất cả có mode RGB.
+
+**Thống kê kích thước và hướng trên mẫu 3.030 ảnh:**
+
+| Đại lượng | Nhỏ nhất | Q1 | Trung vị | Q3 | Lớn nhất |
+|---|---:|---:|---:|---:|---:|
+| Chiều rộng (px) | 279 | 512 | 512 | 512 | 512 |
+| Chiều cao (px) | 140 | 384 | 512 | 512 | 512 |
+
+Có 826 ảnh ngang (27,26%), 368 ảnh dọc (12,15%) và 1.836 ảnh vuông
+(60,59%). Các kích thước đo theo pixel gốc trong tệp, không điều chỉnh EXIF.
+Vì mỗi split đóng góp cùng số ảnh, các thống kê gộp không phản ánh tỷ trọng
+67,5%/7,5%/25% của toàn dataset. Đây là khảo sát mẫu, không xác minh khả
+năng giải mã của toàn bộ 101.000 ảnh hoặc sự đa dạng nội dung.
+
+Nguồn kết quả là `summary.json` và `image_sample.csv` tại
+`MyDrive/ComputerVision/A1/eda_seed42_20261202`; thư mục cũng chứa biểu đồ
+`image_dimensions.png` và ảnh minh họa `train_examples.png`. Manifest dùng
+trong khảo sát có SHA-256 trùng giá trị ở mục 2.1. Ảnh được đọc từ bản sao
+`/content/food-101` trên Colab; nội dung bản sao chưa được đối chiếu với ảnh
+trên Drive. Hướng dẫn tái lập và lưu ý về quyền ảnh xem `A1-2/README.md`.
 
 ## 3. Phương pháp (Methodology)
 

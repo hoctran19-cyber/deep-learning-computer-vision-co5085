@@ -4,7 +4,7 @@ Thư mục này chứa báo cáo Markdown tiếng Việt và các hình ảnh đ
 
 ## Cấu trúc
 
-- [`report.md`](./report.md): báo cáo A1-2 gồm giới thiệu, dataset và preprocessing, methodology, experimental setup, so sánh bảy cấu hình, đánh giá Test, phân tích lỗi theo lớp, thảo luận và kết luận.
+- [`report.md`](./report.md) và [`report.pdf`](./report.pdf): báo cáo A1-2 gồm giới thiệu, dataset và preprocessing, methodology, experimental setup, so sánh bảy cấu hình, đánh giá Test, phân tích lỗi theo lớp, thảo luận và kết luận.
 - `figures/training/`: loss/accuracy theo epoch, so sánh Validation Accuracy/Macro-F1 và thời gian.
 - `figures/evaluation/`: confusion matrix và ví dụ dự đoán trên Test.
 - `figures/error_analysis/`: biểu đồ Top 10 lớp F1 thấp, Recall thấp và cặp lớp thường nhầm lẫn.
@@ -16,4 +16,7 @@ Mở `report.md` trong VS Code hoặc trình xem Markdown có hỗ trợ ảnh t
 
 ## Ghi chú
 
-Các chỉ số và bảng được đối chiếu với JSON/CSV trong `A1-2/outputs/`. Mapping tên lớp của prediction đã được tái tạo từ nhãn số và `classes.txt`; trạng thái đối chiếu được lưu trong `outputs/repaired_artifacts/mapping_audit.json`. Báo cáo cũng nêu rõ nguồn hiện có chưa xác định license mở cụ thể cho ảnh Food-101. Những nội dung còn thiếu được đánh dấu `[CẦN BỔ SUNG]` hoặc `[CẦN XÁC NHẬN]`. Chưa tạo PDF.
+`report.pdf` đã được xuất lại từ `report.md`, bao gồm kết quả khảo sát mẫu
+Food-101 và các giới hạn của khảo sát.
+
+Các chỉ số và bảng được đối chiếu với JSON/CSV trong `A1-2/outputs/`. Mapping tên lớp của prediction đã được tái tạo từ nhãn số và `classes.txt`; trạng thái đối chiếu được lưu trong `outputs/repaired_artifacts/mapping_audit.json`. Báo cáo cũng nêu rõ nguồn hiện có chưa xác định license mở cụ thể cho ảnh Food-101.

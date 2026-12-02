@@ -1,32 +1,59 @@
 # A2-2 — License Plate Detection and Recognition
 
-This folder contains the implementation for the license-plate detection and recognition assignment.
+This folder contains an earlier data-preparation workflow for the license-plate
+assignment. The experiments actually reported are in
+[`../A2/notebooks/`](../A2/notebooks/), with results and the final report in
+[`../A2/`](../A2/).
 
 ## Experimental protocol
 
-- Dataset: `CCPD_reduced` (25,000 images).
-- Split manifest is authoritative; do not create a new random split during training.
-- Train/validation: CCPD-Base (18,000 / 2,000).
-- Test: held-out challenge subsets (5,000 total). Report aggregate metrics and per-subset results.
-- Detector: YOLO26n.
+- Dataset: a prepared CCPD subset; saved results report 18,000 train, 2,000
+  validation and 5,000 test images.
+- The original split manifest is intended to be authoritative; do not create a
+  new split during training. All test names match the saved detector and
+  recognition results after normalization; train/validation membership and
+  image contents still require verification against the prepared dataset.
+- Detector used in the reported run: pretrained YOLOv5s, fine-tuned on CCPD.
+  YOLO26n was the A2.1 proposal, not the detector used for these results.
 - E1 recognizer: CRNN-BiLSTM-CTC.
 - E2 recognizer: PDLPR-inspired recognizer, implemented and documented separately.
-- E1/E2 must use the same detector checkpoint, image crops, split and evaluation protocol.
+- E1/E2 are compared using the same recognition crop policy and test split.
+  End-to-end evaluation uses detector crops instead of ground-truth crops.
+  Existing end-to-end results do not record recognizer checkpoint hashes or
+  unique sample IDs, limiting independent verification.
 
 ## Data location
 
-Keep images, annotations, crops, checkpoints and training outputs on Google Drive. Do not commit dataset images or model weights.
+The reported notebooks use a prepared `yolo_detection.zip` and Google Drive
+for checkpoints and results; paths and execution flags are set in the
+notebooks. The original manifest, prepared dataset and trained checkpoints are
+not present in this repository. Do not commit dataset images or model weights.
 
-Expected Drive paths (adjust only if your Drive layout differs):
+The earlier preparation script expects the original dataset and manifest at
+paths such as:
 
 ```text
 /content/drive/MyDrive/ComputerVision/A2/CCPD_reduced
-/content/drive/MyDrive/ComputerVision/A2/manifest.csv
+/content/drive/MyDrive/ComputerVision/A2/CCPD_reduced/manifest.csv
 ```
 
 The scripts accept explicit paths and never assume that the dataset is inside this Git repository.
 
-## Quick start (Colab)
+## Reported experiments (Colab)
+
+Open [`CCPD_audit_E0_revised.ipynb`](../A2/notebooks/CCPD_audit_E0_revised.ipynb)
+for the dataset audit and YOLOv5s run, then
+[`CCPD_E1_E2_recognition.ipynb`](../A2/notebooks/CCPD_E1_E2_recognition.ipynb)
+for recognition and end-to-end evaluation. Read their setup, data paths and
+execution flags before running. End-to-end evaluation requires the detector and
+recognizer checkpoints. Consult [`RESULTS_AUDIT.md`](../A2/results/RESULTS_AUDIT.md)
+before interpreting or reproducing the saved results.
+
+## Earlier data-preparation workflow
+
+The following script prepares YOLO-format labels from the original dataset and
+manifest. It is not evidence that the existing YOLOv5s results were generated
+by this script.
 
 ```bash
 %cd /content
@@ -40,12 +67,14 @@ Mount Drive, then prepare YOLO detection data:
 ```bash
 !python scripts/prepare_detection_data.py \
   --root /content/drive/MyDrive/ComputerVision/A2/CCPD_reduced \
-  --manifest /content/drive/MyDrive/ComputerVision/A2/manifest.csv \
+  --manifest /content/drive/MyDrive/ComputerVision/A2/CCPD_reduced/manifest.csv \
   --output /content/drive/MyDrive/ComputerVision/A2/yolo_detection \
   --link-images
 ```
 
-Then train YOLO26n using the generated `data.yaml` and the official Ultralytics API/CLI. Record the exact package version, model checkpoint, image size, seed, epochs and best validation checkpoint.
+The separate [`configs/detection.yaml`](configs/detection.yaml) describes the
+earlier YOLO26n proposal; it is not the configuration of the reported YOLOv5s
+run.
 
 ## Important data rules
 
@@ -58,7 +87,7 @@ Then train YOLO26n using the generated `data.yaml` and the official Ultralytics 
 ## Folder map
 
 - `scripts/prepare_detection_data.py`: convert manifest-backed CCPD boxes to YOLO labels.
-- `configs/detection.yaml`: detector experiment defaults.
+- `configs/detection.yaml`: earlier YOLO26n proposal, not the reported run.
 - `src/data/`: shared detection/recognition data code (to be extended in subsequent steps).
-- `notebooks/`: Colab experiment notebooks.
+- `notebooks/`: earlier workflow notes; the reported notebooks are in `../A2/notebooks/`.
 - `outputs/`: local/Drive run outputs; large artifacts are ignored by Git.

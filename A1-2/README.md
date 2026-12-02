@@ -65,6 +65,40 @@ Chạy các kiểm thử tích hợp với dữ liệu giả lập bằng lệnh
 python3 -m unittest discover -s A1-2/tests -p 'test_validate_manifest.py'
 ```
 
+## Khảo sát ảnh Food-101
+
+`scripts/food101_eda.py` lấy mẫu ngẫu nhiên có seed, phân tầng theo từng lớp và
+split từ manifest; mặc định 10 ảnh mỗi nhóm, tức 3.030 ảnh với manifest hiện
+tại. Mỗi split có số ảnh mẫu bằng nhau, vì vậy thống kê gộp không phản ánh tỷ
+trọng thực tế của train/validation/test. Kích thước và hướng là theo pixel gốc
+trong tệp, không điều chỉnh EXIF. Đây là khảo sát mẫu, không xác minh toàn bộ
+101.000 ảnh. Không cần GPU hoặc huấn luyện lại.
+
+Trên Colab, mount Drive và dùng bản repository có script này và
+`src/validate_manifest.py`; nếu thay đổi chưa được đẩy lên GitHub, tải
+`food101_eda.py` từ máy lên thư mục `A1-2/scripts/` của bản clone trong Colab
+trước. Chạy validator ở mục trên với manifest của bản clone rồi chạy:
+
+```bash
+python A1-2/scripts/food101_eda.py \
+  --dataset-root /content/drive/MyDrive/ComputerVision/A1/data/food-101 \
+  --manifest A1-2/data/manifests/food101_split_seed42.csv \
+  --output-dir /content/drive/MyDrive/ComputerVision/A1/eda_seed42
+```
+
+Chạy từ thư mục gốc repository; `--output-dir` phải chưa tồn tại để tránh ghi
+đè. Đầu ra gồm `summary.json` (hash manifest, số mẫu, kích thước, mode và
+hướng), `image_sample.csv` (danh sách mẫu và lỗi), `image_dimensions.png` và
+`train_examples.png` (ảnh minh họa train). Nếu ảnh mẫu bị thiếu hoặc không
+giải mã được, script vẫn ghi thông tin lỗi nhưng trả mã thoát khác 0. Kiểm tra
+lỗi trước khi dùng kết quả; không đưa ảnh gốc hoặc hình minh họa lên GitHub khi
+chưa xác định được quyền sử dụng.
+
+Lần khảo sát đã báo cáo dùng bản sao dữ liệu tại `/content/food-101` và lưu
+kết quả vào `MyDrive/ComputerVision/A1/eda_seed42_20261202`. Bản sao này chưa
+được đối chiếu nội dung ảnh với Drive. Kết quả và giới hạn được trình bày trong
+[báo cáo A1.2](report/report.md).
+
 ## Hình phân tích và đánh giá
 
 Script `scripts/generate_analysis_figures.py` tạo biểu đồ lịch sử huấn luyện
