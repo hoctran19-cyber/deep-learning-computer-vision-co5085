@@ -14,7 +14,8 @@ assignment. The experiments actually reported are in
   recognition results after normalization; train/validation membership and
   image contents still require verification against the prepared dataset.
 - Detector used in the reported run: pretrained YOLOv5s, fine-tuned on CCPD.
-  YOLO26n was the A2.1 proposal, not the detector used for these results.
+  The earlier YOLO26n proposal was not used for these results; A2.1 now
+  reflects YOLOv5s.
 - E1 recognizer: CRNN-BiLSTM-CTC.
 - E2 recognizer: PDLPR-inspired recognizer, implemented and documented separately.
 - E1/E2 are compared using the same recognition crop policy and test split.

@@ -47,7 +47,7 @@ Hình 1 tóm tắt hai protocol đánh giá. Recognition riêng dùng crop groun
 
 *Hình 1. Pipeline theo notebook A2: E0 YOLOv5s, các recognizer E1/E2 và khác biệt giữa crop ground-truth với crop detector.*
 
-Đề xuất trong [A2.1](../../A2-1/topic_paper_dataset.md) dự kiến dùng YOLO26n; notebook và kết quả E0 hiện tại dùng **YOLOv5s**. Đây là thay đổi so với đề xuất, được notebook E0 ghi là lựa chọn để dùng detector cùng họ với paper. Vì vậy, báo cáo mô tả đúng kết quả đang có, không gọi đây là thí nghiệm YOLO26n.
+[A2.1](../../A2-1/topic_paper_dataset.md) đã được cập nhật theo notebook và kết quả E0 sử dụng **YOLOv5s**. Đề xuất trước đây dùng YOLO26n không được sử dụng cho kết quả này; notebook E0 ghi lựa chọn YOLOv5s nhằm dùng detector cùng họ với paper.
 
 | Thành phần | Cấu hình có bằng chứng |
 |---|---|
@@ -183,7 +183,7 @@ So sánh triển khai:
 
 | Hạng mục | Paper | Artifact A2 hiện có | Hệ quả |
 |---|---|---|---|
-| Detector | YOLOv5 | YOLOv5s, không phải YOLO26n như đề xuất A2.1 | Có thay đổi giữa kế hoạch và triển khai; không khẳng định pipeline YOLO26n |
+| Detector | YOLOv5 | YOLOv5s | Cùng họ detector; không khẳng định cấu hình huấn luyện giống paper |
 | Recognition | PDLPR của paper | E2 PDLPR-inspired, cùng E1 CRNN và MemQ | Không phải reproduction nguyên bản |
 | Input recognition | 48×144 | 48×144 | Kích thước khớp |
 | Decoder/training | Paper mô tả CTC và Parallel Decoder; ghi chú A2 về paper nêu ngân sách 1.000 epoch | 18 query; self-attention không mask, cross-attention, CTC; 40 epoch | Ít epoch hơn nhiều; không so trực tiếp kết quả |
@@ -204,7 +204,7 @@ Paper cũng nêu khó khăn với ký tự Hán hiếm; ghi chú A2 cho biết k
 ## 11. Thảo luận, giới hạn và hướng cải thiện
 
 - **Dữ liệu/manifest:** nguồn gốc file và mapping `output_path` chưa được xác minh; cần chạy lại validation trên dataset và manifest gốc trước khi tuyên bố dataset đã được đối chiếu hoàn toàn.
-- **Khác biệt kế hoạch–triển khai:** A2.1 đề xuất YOLO26n, trong khi E0 hiện là YOLOv5s. Bản báo cáo này mô tả kết quả thực tế; nếu tiếp tục, cần cập nhật rationale hoặc thực hiện đúng kế hoạch.
+- **Khác biệt kế hoạch–triển khai:** đề xuất ban đầu dùng YOLO26n; E0 thực tế dùng YOLOv5s và A2.1 đã được cập nhật tương ứng. Khác biệt recognition so với paper vẫn cần được lưu ý.
 - **So sánh recognition:** cùng crop policy, kích thước, seed, CTC và test set, nhưng khác optimizer và epoch; không thể quy toàn bộ chênh lệch cho kiến trúc. Mỗi cấu hình chỉ có một seed, không có confidence interval.
 - **Protocol:** recognition riêng dùng GT crop; E2E dùng predicted crop. E2E CSV thiếu ID duy nhất và JSON thiếu checkpoint hash/epoch cho run hiện có, làm hạn chế kiểm toán từng mẫu/checkpoint.
 - **Phân tích lỗi:** E0 chỉ có 5 mẫu chẩn đoán và không có failure trong mẫu đó; recognition không có crop lỗi hay confusion matrix đầy đủ. E0 test subset bị nhóm thành `(root)`.

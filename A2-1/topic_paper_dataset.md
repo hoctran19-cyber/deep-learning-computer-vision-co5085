@@ -3,7 +3,7 @@
 **Môn học:** CO5085 – Deep Learning and Its Applications in Computer Vision  
 **Assignment:** A2 – Self-chosen Topic + Paper Analysis  
 **Chủ đề:** Automatic License Plate Detection and Recognition from Still Images on the CCPD Dataset  
-**Phiên bản:** A2.1 – Final proposal for supervisor review  
+**Phiên bản:** A2.1 – đề xuất cập nhật theo triển khai YOLOv5s<br>
 **Học viên:** Trần Thái Học – 2570426
 
 ---
@@ -67,7 +67,7 @@ Dữ liệu CCPD gồm ảnh chụp biển số trong nhiều điều kiện kh�
 ### 2.2. Lý do lựa chọn
 
 - Paper giải quyết trực tiếp bài toán license plate detection and recognition.
-- Paper mô tả hệ thống gốc gồm YOLOv5 cho detection và PDLPR cho recognition. Trong A2, giữ PDLPR làm phương pháp recognition nghiên cứu, nhưng thay detector bằng YOLO26n để sử dụng mô hình mới hơn.
+- Paper mô tả hệ thống gốc gồm YOLOv5 cho detection và PDLPR cho recognition. A2 dùng YOLOv5s cho detection và nghiên cứu recognition theo hướng PDLPR-inspired.
 - PDLPR có các thành phần kiến trúc cụ thể để phân tích: Improved Global Feature Extractor (IGFE), encoder sử dụng Multi-Head Attention và Parallel Decoder.
 - Paper có thực nghiệm so sánh và ablation study để đánh giá các thành phần của phương pháp.
 - **Paper dùng CCPD làm benchmark chính**, nên dataset của đề tài trùng với dataset của paper. Điều này cho phép đối chiếu giao thức đánh giá, các sub-dataset test và kết quả ablation của paper với thực nghiệm của đề tài.
@@ -86,7 +86,7 @@ PDLPR gồm ba ý tưởng/thành phần chính:
 - **Encoder with Multi-Head Attention:** mã hóa đặc trưng và khai thác quan hệ giữa các vị trí đặc trưng.
 - **Parallel Decoder:** dự đoán chuỗi ký tự theo cấu trúc giải mã song song, thay cho RNN tuần tự, nhằm cải thiện hiệu quả inference.
 
-Paper báo cáo average accuracy 99.4% và tốc độ nhận dạng 159.8 FPS trên CCPD trong thiết lập thực nghiệm của tác giả. Đề tài dùng cùng dataset nhưng khác detector (YOLO26n thay YOLOv5), khác ngân sách huấn luyện và có thể dùng tập con của dữ liệu huấn luyện; vì vậy số liệu của paper chỉ dùng để đối chiếu, không phải kết quả dự kiến hoặc cam kết của đề tài.
+Paper báo cáo average accuracy 99.4% và tốc độ nhận dạng 159.8 FPS trên CCPD trong thiết lập thực nghiệm của tác giả. Đề tài dùng detector cùng họ YOLOv5, nhưng khác triển khai recognition, ngân sách huấn luyện và dữ liệu sử dụng; vì vậy số liệu của paper chỉ dùng để đối chiếu, không phải kết quả của đề tài.
 
 ### 2.4. Novelty và điểm cần đánh giá
 
@@ -97,17 +97,17 @@ Paper báo cáo average accuracy 99.4% và tốc độ nhận dạng 159.8 FPS t
 - Vai trò của từng module trong recognition.
 - Sự khác biệt giữa giải mã tuần tự của CRNN/BiLSTM và Parallel Decoder.
 - Kết quả ablation mà tác giả dùng để kiểm chứng IGFE, decoder, số attention head và số decoding unit.
-- Mức độ tái hiện được kết quả của paper khi giảm ngân sách huấn luyện và thay detector.
+- Mức độ tái hiện được kết quả của paper khi thay đổi triển khai recognition và ngân sách huấn luyện.
 
 ### 2.5. Hạn chế và cách áp dụng vào đề tài
 
 - Paper đánh giá trên các dataset biển số Trung Quốc và Đài Loan; mô hình không được kiểm chứng trên biển số của quốc gia khác hay biển số nhiều dòng. Đề tài giới hạn trong CCPD nên không đánh giá khả năng chuyển giao sang kiểu biển số khác.
 - Chính paper nêu hạn chế: dữ liệu huấn luyện hạn chế nên mô hình nhận dạng kém với các ký tự Hán khác ngoài "皖" (ký tự này chiếm hơn 95% trong CCPD). Đề tài sẽ kiểm tra hiện tượng này bằng cách báo cáo riêng độ chính xác của ký tự đầu tiên.
 - CCPD chỉ có một biển số mỗi ảnh, biển một dòng 7 ký tự, nên không kiểm chứng được tình huống nhiều biển số hoặc biển nhiều dòng.
-- Không thể xem kết quả accuracy/FPS trong paper là kết quả của đề tài vì khác detector, khác ngân sách huấn luyện (paper huấn luyện recognition 1000 epoch) và khác môi trường đo.
+- Không thể xem kết quả accuracy/FPS trong paper là kết quả của đề tài vì khác triển khai recognition, ngân sách huấn luyện (paper huấn luyện recognition 1000 epoch), dữ liệu và môi trường đo.
 - Chưa xác minh được official implementation và pretrained weights do chính tác giả paper phát hành. Do đó, kế hoạch cần dự phòng việc tự triển khai PDLPR theo mô tả trong paper và ghi rõ các chi tiết mà paper chưa mô tả đầy đủ.
 
-**Vai trò của paper trong A2:** Paper được chọn làm cơ sở nghiên cứu cho PDLPR, đặc biệt là IGFE, Multi-Head Attention và Parallel Decoder. A2 không tái hiện nguyên bản toàn bộ YOLOv5-PDLPR: detector YOLOv5 trong paper được thay bằng YOLO26n, còn PDLPR được nghiên cứu/tái triển khai ở vai trò recognition. Vì vậy, tên gọi chính xác của phương pháp trong A2 là **YOLO26n + PDLPR (paper-inspired adaptation)**, không phải reproduction nguyên bản YOLOv5-PDLPR.
+**Vai trò của paper trong A2:** Paper được chọn làm cơ sở nghiên cứu cho PDLPR, đặc biệt là IGFE, Multi-Head Attention và Parallel Decoder. A2 dùng **YOLOv5s + PDLPR-inspired**, nhưng không tái hiện nguyên bản YOLOv5-PDLPR: recognizer và thiết lập huấn luyện có những khác biệt được trình bày trong báo cáo A2.2.
 
 ---
 
@@ -172,7 +172,7 @@ Nếu lấy mẫu con hoặc thay đổi cách chia so với paper, cần nêu r
 
 - Đọc ảnh và bounding box từ tên file.
 - Chuyển annotation sang định dạng YOLO.
-- Resize/letterbox theo input size và preprocessing của YOLO26n; chuyển đổi bounding box đồng bộ với phép biến đổi ảnh.
+- Resize/letterbox theo input size và preprocessing của YOLOv5s; chuyển đổi bounding box đồng bộ với phép biến đổi ảnh.
 - Áp dụng augmentation có kiểm soát như brightness/contrast, blur, noise và geometric transformation; phải biến đổi bounding box đồng bộ với ảnh. Không lật ngang ảnh vì sẽ làm sai thứ tự ký tự.
 
 **Recognition:**
@@ -190,16 +190,16 @@ Nếu lấy mẫu con hoặc thay đổi cách chia so với paper, cần nêu r
 
 ### 4.1. Thiết kế tổng thể
 
-**Detector được chốt: YOLO26n (`yolo26n.pt`).** Theo tài liệu Ultralytics, YOLO26 là dòng model mới nhất đã phát hành; `yolo26n.pt` là checkpoint pretrained có thể dùng trực tiếp cho inference và fine-tuning trên dữ liệu tùy chỉnh. Checkpoint này pretrained cho bài toán detection trên COCO, vì vậy vẫn cần fine-tune trên CCPD để phát hiện biển số. Không được nhầm pretrained detector này với pretrained PDLPR.
+**Detector sử dụng: YOLOv5s (`yolov5s.pt`).** Thực nghiệm E0 fine-tune checkpoint pretrained trên CCPD để phát hiện biển số. Pretrained detector không đồng nghĩa với pretrained PDLPR.
 
-Để so sánh recognition một cách công bằng, sử dụng **cùng một YOLO26n detector** cho cả hai pipeline. Chỉ thay đổi recognition model:
+Để so sánh recognition, thiết kế dùng **cùng một YOLOv5s detector** cho cả hai pipeline. Các recognition model được so sánh là:
 
-- **E1 – Baseline:** YOLO26n + CRNN-BiLSTM-CTC.
-- **E2 – Paper-inspired method:** YOLO26n + PDLPR.
+- **E1 – Baseline:** YOLOv5s + CRNN-BiLSTM-CTC.
+- **E2 – Paper-inspired method:** YOLOv5s + PDLPR-inspired.
 
-Như vậy, khác biệt chính giữa E1 và E2 nằm ở recognizer, không phải detector.
+Thiết kế giữ detector cố định; tuy nhiên, run E2E cũ chưa lưu hash checkpoint để xác minh hồi tố, và các recognizer dùng optimizer và số epoch khác nhau. Xem `A2/results/RESULTS_AUDIT.md` và báo cáo A2.2.
 
-**Lý do chọn YOLO26n thay cho YOLOv5 trong phần triển khai:** YOLO26 là dòng Ultralytics mới hơn, có checkpoint pretrained công khai và hỗ trợ fine-tuning. Dùng biến thể `n` để giới hạn chi phí tính toán. Việc thay detector giúp đề tài dùng công cụ hiện hành, nhưng đồng nghĩa hệ thống không còn là bản tái hiện nguyên gốc YOLOv5-PDLPR; sự khác biệt này sẽ được nêu rõ trong báo cáo. Thư viện Ultralytics phát hành theo giấy phép AGPL-3.0; cần ghi rõ khi công khai code.
+**Lý do chọn YOLOv5s:** notebook E0 chọn detector cùng họ YOLOv5 với paper. Cấu hình đề xuất YOLO26n trước đây không được dùng cho kết quả báo cáo.
 
 ### 4.2. Pipeline E1 — CRNN-BiLSTM-CTC
 
@@ -209,9 +209,9 @@ CRNN là baseline nhận dạng chuỗi ảnh phổ biến:
 - BiLSTM: học quan hệ tuần tự hai chiều trên chuỗi đặc trưng.
 - CTC: huấn luyện chuỗi mà không cần căn chỉnh nhãn từng ký tự với từng vị trí ảnh.
 
-### 4.3. Pipeline E2 — PDLPR
+### 4.3. Pipeline E2 — PDLPR-inspired
 
-Tái triển khai PDLPR theo mô tả trong paper:
+Paper mô tả các thành phần PDLPR sau; recognizer E2 dựa trên các ý tưởng này nhưng có điều chỉnh, không phải bản tái hiện nguyên gốc:
 
 - IGFE: trích xuất đặc trưng toàn cục (Focus Structure, ConvDownSampling, RESBLOCK).
 - Encoder với Multi-Head Attention: mã hóa quan hệ giữa các vị trí đặc trưng.
@@ -223,18 +223,18 @@ Paper huấn luyện recognition bằng hàm loss CTC với optimizer Adam; đ�
 
 ![Sơ đồ so sánh hai pipeline ALPR E1 và E2](pipeline_comparison.svg)
 
-*Hình 1. Cùng một detector YOLO26n cung cấp vùng biển số cho hai phương pháp nhận dạng; kết quả được đưa vào đánh giá và so sánh.*
+*Hình 1. Thiết kế dùng chung detector YOLOv5s cho hai phương pháp nhận dạng; kết quả được đưa vào đánh giá và so sánh.*
 
 ### 4.5. Quy tắc đảm bảo so sánh công bằng
 
 - Cùng dataset và train/validation/test split.
-- Cùng YOLO26n detector và cùng detector checkpoint cho cả E1, E2.
+- Thiết kế dùng cùng YOLOv5s detector và cùng detector checkpoint cho E1, E2; run E2E cũ chưa lưu hash để xác minh checkpoint thực tế.
 - Khi đánh giá recognition riêng, dùng cùng ground-truth plate crops.
 - Khi đánh giá end-to-end, dùng cùng detection predictions/crops.
 - Dùng cùng character vocabulary, quy tắc chuẩn hóa chuỗi và tiêu chí exact match.
-- Dùng cùng input size, augmentation và ngân sách huấn luyện (số epoch, mức tinh chỉnh hyperparameter) cho hai recognizer.
+- Ưu tiên cùng input size và augmentation; báo cáo sự khác biệt ngân sách huấn luyện. Các run hiện có dùng optimizer và số epoch khác nhau.
 - Công bố cấu hình training, input size, epoch, optimizer, learning rate, batch size và checkpoint được chọn cho từng recognizer.
-- Báo cáo rõ mô hình nào dùng pretrained weights và nguồn checkpoint. Không xem pretrained YOLO26n là pretrained PDLPR.
+- Báo cáo rõ mô hình nào dùng pretrained weights và nguồn checkpoint. Không xem pretrained YOLOv5s là pretrained PDLPR.
 - Nếu thời gian cho phép, chạy từ 2–3 random seed để đánh giá độ ổn định của kết luận.
 
 ---
@@ -290,8 +290,8 @@ Không so sánh FPS với paper nếu khác biệt môi trường đo hoặc cá
 
 | Experiment | Detection | Recognition | Mục đích |
 |---|---|---|---|
-| E1 | YOLO26n cố định | CRNN-BiLSTM-CTC | Baseline recognition |
-| E2 | YOLO26n cố định | PDLPR | Đánh giá PDLPR-inspired recognition trên CCPD và đối chiếu với paper |
+| E1 | YOLOv5s dùng chung theo thiết kế | CRNN-BiLSTM-CTC | Baseline recognition |
+| E2 | YOLOv5s dùng chung theo thiết kế | PDLPR-inspired | Đánh giá PDLPR-inspired recognition trên CCPD và đối chiếu với paper |
 
 Báo cáo kết quả theo ba mức: detection, recognition trên ground-truth crops và end-to-end trên detection crops.
 
@@ -325,7 +325,7 @@ Ngoài kết quả tổng thể, phân tích Exact Plate Accuracy và CER theo:
 
 ### 7.1. Tính khả thi
 
-- YOLO26n có implementation và checkpoint pretrained chính thức `yolo26n.pt` từ Ultralytics; tài liệu hỗ trợ fine-tuning trên dataset tùy chỉnh.
+- YOLOv5 có implementation và checkpoint pretrained `yolov5s.pt` từ Ultralytics; notebook E0 dùng checkpoint này để fine-tune trên CCPD.
 - CCPD có quy mô lớn, annotation đầy đủ (bounding box và chuỗi ký tự) trong tên file, license MIT và protocol train/val/test rõ ràng.
 - CRNN-CTC là baseline tương đối phù hợp để tự triển khai.
 - PDLPR có mô tả kiến trúc, thông số huấn luyện và ablation trong paper, nhưng cần tự triển khai nếu không tìm được implementation chính thức.
@@ -341,9 +341,9 @@ Ngoài kết quả tổng thể, phân tích Exact Plate Accuracy và CER theo:
 | Phân bố ký tự Hán lệch (ký tự "皖" chiếm đa số) làm accuracy ký tự đầu tiên thiếu tin cậy | Báo cáo riêng độ chính xác ký tự đầu tiên và các ký tự còn lại; nêu rõ như một hạn chế |
 | Lỗi parse nhãn từ tên file (ký tự "O" dùng làm ký tự rỗng, mã hóa tên file) | Audit nhãn bằng cách giải mã lại và kiểm tra thủ công một mẫu ngẫu nhiên; ghi lại số mẫu bị loại |
 | Dataset có ảnh lỗi/trùng lặp | Kiểm tra dữ liệu trước khi split và ghi lại số mẫu bị loại |
-| Thiếu tài nguyên GPU | Dùng YOLO26n, giảm batch/input size và huấn luyện recognition riêng |
+| Thiếu tài nguyên GPU | Dùng YOLOv5s, điều chỉnh batch/input size khi cần và huấn luyện recognition riêng |
 | Kết quả recognition tốt trên crop nhưng giảm mạnh end-to-end | Báo cáo riêng recognition và end-to-end để phân tích ảnh hưởng của detection |
-| Kết quả thấp hơn paper do khác thiết lập | Nêu rõ các khác biệt (detector, ngân sách huấn luyện, tập con dữ liệu) và không kết luận paper sai |
+| Kết quả thấp hơn paper do khác thiết lập | Nêu rõ các khác biệt (recognizer, ngân sách huấn luyện, tập con dữ liệu) và không kết luận paper sai |
 
 ---
 
@@ -353,7 +353,7 @@ Ngoài kết quả tổng thể, phân tích Exact Plate Accuracy và CER theo:
 |---|---|
 | Phase 1 | Tải và audit CCPD: kiểm tra license, file, annotation trong tên file, character vocabulary và ảnh trùng lặp |
 | Phase 2 | Cố định train/validation/test split; chuẩn bị YOLO labels và plate crops |
-| Phase 3 | Fine-tune và đánh giá YOLO26n detector |
+| Phase 3 | Fine-tune và đánh giá YOLOv5s detector |
 | Phase 4 | Huấn luyện CRNN-BiLSTM-CTC baseline |
 | Phase 5 | Triển khai và huấn luyện PDLPR trên CCPD |
 | Phase 6 | Chạy recognition evaluation, end-to-end evaluation và ablation khả thi |
@@ -367,11 +367,11 @@ A2.1 xác định chủ đề, paper, dataset và protocol. A2.2 trình bày tri
 
 Đề tài đề xuất xây dựng hệ thống **Automatic License Plate Detection and Recognition from Still Images** trên dataset **CCPD**.
 
-Paper nghiên cứu chính là Tao et al. (2024), *A Real-Time License Plate Detection and Recognition Model in Unconstrained Scenarios*, đề xuất YOLOv5-PDLPR và dùng CCPD làm benchmark chính. Đề tài sử dụng **YOLO26n** làm detector chung và so sánh hai recognition model: **CRNN-BiLSTM-CTC** (baseline) và **PDLPR** (paper-inspired method). Đây là một điều chỉnh có chủ đích so với paper gốc: thay YOLOv5 bằng YOLO26n, giữ PDLPR ở tầng recognition. Hai pipeline được đánh giá trên cùng dữ liệu, cùng detector checkpoint và cùng protocol.
+Paper nghiên cứu chính là Tao et al. (2024), *A Real-Time License Plate Detection and Recognition Model in Unconstrained Scenarios*, đề xuất YOLOv5-PDLPR và dùng CCPD làm benchmark chính. Đề tài sử dụng **YOLOv5s** làm detector chung theo thiết kế và so sánh **CRNN-BiLSTM-CTC** với **PDLPR-inspired**. Cài đặt recognition và ngân sách huấn luyện khác paper; hash detector của run E2E cũ chưa được lưu để xác minh hồi tố.
 
 Phạm vi được giới hạn ở ảnh tĩnh, detection và recognition biển số trong CCPD. Kết quả sẽ được đánh giá bằng detection metrics, recognition metrics và end-to-end metrics, đồng thời đối chiếu với kết quả của paper trên cùng dataset với các khác biệt thiết lập được nêu rõ. Mục tiêu không phải tuyên bố tạo ra kiến trúc mới, mà là tái triển khai có kiểm soát một phương pháp trong paper và đánh giá mức độ tái hiện được cùng các hạn chế của nó.
 
-**Đề xuất xin ý kiến giáo sư:** chốt đề tài ALPR trên CCPD; sử dụng paper YOLOv5-PDLPR (Tao et al., 2024) làm cơ sở nghiên cứu cho PDLPR; triển khai hai pipeline **YOLO26n + CRNN-BiLSTM-CTC** và **YOLO26n + PDLPR**. YOLO26n dùng pretrained weights chính thức của Ultralytics rồi fine-tune trên CCPD. So sánh chính tập trung vào hai recognition model trong điều kiện detector được giữ cố định.
+**Thiết kế đã triển khai:** hai pipeline **YOLOv5s + CRNN-BiLSTM-CTC** và **YOLOv5s + PDLPR-inspired**. YOLOv5s dùng pretrained weights rồi fine-tune trên CCPD; kết quả và các giới hạn kiểm toán xem báo cáo A2.2.
 
 ---
 
@@ -381,8 +381,7 @@ Phạm vi được giới hạn ở ảnh tĩnh, detection và recognition biể
 2. Xu, Z., Yang, W., Meng, A., Lu, N., Huang, H., Ying, C., & Huang, L. (2018). *Towards End-to-End License Plate Detection and Recognition: A Large Dataset and Baseline*. Proceedings of the European Conference on Computer Vision (ECCV), 255–271. https://openaccess.thecvf.com/content_ECCV_2018/papers/Zhenbo_Xu_Towards_End-to-End_License_ECCV_2018_paper.pdf
 3. CCPD Dataset. *Chinese City Parking Dataset*. Official GitHub repository (MIT License). https://github.com/detectRecog/CCPD
 4. Shi, B., Bai, X., & Yao, C. (2017). *An End-to-End Trainable Neural Network for Image-Based Sequence Recognition and Its Application to Scene Text Recognition*. IEEE Transactions on Pattern Analysis and Machine Intelligence. https://doi.org/10.1109/TPAMI.2016.2646371
-5. Ultralytics. *YOLO26 Documentation*. https://docs.ultralytics.com/models/yolo26/
-6. Ultralytics. *YOLO26 model source code*. https://github.com/ultralytics/ultralytics
+5. Ultralytics. *YOLOv5 model source code*. https://github.com/ultralytics/yolov5
 
 ---
 
@@ -390,6 +389,6 @@ Phạm vi được giới hạn ở ảnh tĩnh, detection và recognition biể
 
 - Xác nhận license MIT, số lượng file thực tế, danh sách sub-dataset và file split trong bản CCPD tải về (các con số trong mục 3.2 khác nhau giữa paper ECCV 2018, repository và paper PDLPR).
 - Kiểm tra lại trạng thái SCIE/Scopus của *Sensors* bằng nguồn danh mục chính thức tương ứng với năm xuất bản nếu cần ghi cụ thể trong phần venue analysis.
-- YOLO26n có pretrained checkpoint `yolo26n.pt` do Ultralytics cung cấp; đây là checkpoint pretrained cho detection trên COCO, không phải mô hình đã huấn luyện nhận dạng biển số.
+- `yolov5s.pt` là checkpoint pretrained cho detection, không phải mô hình đã huấn luyện nhận dạng biển số.
 - Chưa xác minh được official code và pretrained weights do tác giả YOLOv5-PDLPR phát hành. Không dẫn repository bên thứ ba như official implementation.
 - Các thông số huấn luyện, split, kết quả trên CCPD và ablation của đề tài chỉ được ghi nhận sau khi thực nghiệm; không sử dụng số liệu của paper làm kết quả của mình.

@@ -1,4 +1,5 @@
-# YOLO26n detection experiment defaults.
+# Legacy YOLO26n proposal; not used by the reported YOLOv5s run.
+# See A2/notebooks/CCPD_audit_E0_revised.ipynb for the actual experiment.
 # Keep this config versioned; store datasets and weights on Google Drive.
 model: yolo26n.pt
 data: /content/drive/MyDrive/ComputerVision/A2/yolo_detection/data.yaml
